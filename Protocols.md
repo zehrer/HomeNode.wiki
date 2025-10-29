@@ -2,15 +2,6 @@ Lets see the wold from a technology perspective, this content is not perfect but
 
 Here a list of different protocols which are use in the SmartHome domain (for sure not only).
 
-# Network Architecture Overview
-
-## 🧩 Graph Theory
-- **Network Model**
-  - Node-based structure (IPv6-capable)
-  - Links represent logical or physical connections
-
----
-
 ## 🌐 Protocols
 
 ### IP-Based
