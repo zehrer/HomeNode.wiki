@@ -1,0 +1,1 @@
+(c) Stephan Zehrer 2025
