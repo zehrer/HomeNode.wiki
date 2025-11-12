@@ -22,6 +22,8 @@ The page is a collection if use-cases which shall and should be supported / impl
 
 # System
 - Scene management 
+- Home / Room management
+- Home Scanning (on iOS)
 - Device/Node grouping 
 - Rule engine / conditional automations
 - Local scheduling
