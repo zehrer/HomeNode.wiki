@@ -12,6 +12,7 @@ The page is a collection if use-cases which shall and should be supported / impl
 - Device/Node firmware update
 - Doorbell
 - video surveillance 
+- (Mobil) Light (e.g. for BLE interface)  
 
 # HMI 
 - Dashboard view 
