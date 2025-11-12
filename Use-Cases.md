@@ -19,6 +19,9 @@ The page is a collection if use-cases which shall and should be supported / impl
 - Voice assistant integration
 - Notification system 
 
+# (Matter) Controller 
+- Support as many as possible standard and vendor specific protocols 
+- Sync between platforms
 
 # System
 - Scene management 
