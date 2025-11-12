@@ -10,6 +10,8 @@ The page is a collection if use-cases which shall and should be supported / impl
 - Device/Node power metering
 - Device/Node mode control 
 - Device/Node firmware update
+- Doorbell
+- video surveillance 
 
 # HMI 
 - Dashboard view 
@@ -25,8 +27,21 @@ The page is a collection if use-cases which shall and should be supported / impl
 - Node discovery / Secure onboarding 
 - Health monitoring 
 - Home presence simulation 
+- Presence detection / proximity trigger
+- Local Model / LLM Integration
+- Face Recognition 
+- Animal Recognition
+- Alarm system
+- Audit trail
+- User Log
+- Weather forcast
+- User support use cases
+- Agent (AI?)
+
 
 
 # Interfaces
 - Cross-protocol bridging
-- 
+- Messaging 
+- VOIP
+
