@@ -1,42 +1,34 @@
-Welcome to the HomeNode Network
+# HomeNode — System Overview
 
-Today SmartHome is covered by so many provider and protocols. It seems it is impossible to integrated all.
-Therefore the big players defined Matter some years ago, a IP bases protocol use Thread for low power wireless communication.
-(The details are here not so important on this level).
+HomeNode is a **local-first, privacy-preserving home automation ecosystem** built on open protocols. All processing runs on your own hardware. No cloud dependency. No data leaves your home.
 
-All big companies provide for their systems dedicated apps and features
-- Apple : Home App
-- Amazon : Alexa / Eero / Echo devices / Blink / Ring
-- Philips : Hue Bridge ecosystem 
-- Govee : Govee Smart Home
-- Shelly : Shelly Smart Home devices
-- Eve :  Smart home sensors, lighting
-- Aqara : Aqara Home / Hub ecosystem
-- Xiaomi : Xiaomi smart-home app / devices
-- Qingping : Sensors / smaller smart-home devices
-- Netatmo : Smart home / environment sensors
-- Nuki : Smart locks & access-control
-- Sonoff : Sonoff smart-home devices (switches/plugs/relays)
-- SwitchBot : SwitchBot ecosystem 
-- Google : Google Home / Nest
-- Samsung : SmartThings
-- IKEA : IKEA smart home ecosystem
-- Nanoleaf : Smart lighting & decor
-- Tuya : IoT platform & many brands
+---
 
-there are as well further open source platforms like
-- Home Assistant
-- openHAB
-- ioBroker
-- Domoticz
-- Homebridge
-- Node‑RED
+## System Elements
 
-Therefore it is almost impossible to use only one system at the moment even many company support matter / thread. 
+| Component | Description |
+|-----------|-------------|
+| [HomeNode Server](HomeNode-Server) | Local server — IoT controller, rule engine, device management |
+| [HomeNode Agent](HomeNode-Agent) | Local LLM running on the server — home automation intelligence and chat bot |
+| [mHomeNode](mHomeNode) | iOS companion app — dashboard, device control, monitoring |
+| [mChat / mChatCore](mChat) | Nostr-based chat — communication backbone for humans and agents |
 
+---
 
+## Architecture
 
+See the [Architecture](Architecture) page for the full system diagram and how all components interact.
 
+---
 
+## Further Reading
 
+| Page | Description |
+|------|-------------|
+| [Use Cases](Use-Cases) | Full list of planned features and automation scenarios |
+| [Protocols](Protocols) | Protocol reference: IP, Bluetooth, Thread, Matter, MQTT, LoRa… |
+| [InfinityCube](InfinityCube) | InfinityCube sub-project |
 
+---
+
+*Part of the [zehrer](https://github.com/zehrer) open-source ecosystem.*
