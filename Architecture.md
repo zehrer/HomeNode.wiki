@@ -68,6 +68,30 @@ The HomeNode Server runs entirely on your local network. The LLM Agent processes
 
 ---
 
+## Matter Roles
+
+The HomeNode ecosystem maps clearly onto the three Matter roles:
+
+| Role | Who |
+|------|-----|
+| **Commissioner** | mHomeNode (iOS) — onboards new devices via QR / NFC |
+| **Controller** | HomeNode Server — always-on automations; co-exists with Apple Home / Google Home |
+| **Bridge** | HomeNode Server — exposes non-Matter devices (MQTT, Zigbee, Shelly…) to the fabric |
+
+```
+mHomeNode (iOS)
+    │  Commissioner — adds devices to the fabric
+    ▼
+Matter Fabric
+    ├── HomeNode Server (Controller + Bridge)
+    ├── Apple Home hub  (Controller, optional)
+    └── Google Home     (Controller, optional)
+         │
+         └──► Matter Devices + Bridged non-Matter Devices
+```
+
+---
+
 ## Repository Map
 
 | Repository | Role |
