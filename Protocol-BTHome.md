@@ -72,22 +72,29 @@ For tamper-resistant and privacy-preserving sensors (like door/window sensors an
 
 ---
 
-## 5. HomeNode Integration Architecture
+## 5. HomeNode Integration Architecture (Shelly BLE Gateway First)
+
+Instead of requiring dedicated Bluetooth hardware or dongles on the HomeNode host server, HomeNode utilizes the existing **Shelly Gen2 / Gen3 / Pro devices** throughout the house as distributed BLE gateways.
 
 ```
-[ Shelly BLU Sensors ]  ──(BLE Advertisements)──► [ HomeNode Server: bthome-module ]
-                                                               │
-                                                               ▼ (gRPC UDS)
-                                                    [ HomeNode Supervisor ]
-                                                               │
-                              ┌────────────────────────────────┴───────────────────────────────┐
-                              ▼                                                                ▼
-                    [ Web Dashboard & HMI ]                                          [ Matter Bridge ]
-                    (Live Sensor Readings & Battery)                           (Exposed as Matter Sensor)
+[ Shelly BLU Sensors ] (BLE) 
+         │
+         ▼
+[ Shelly Gen2/Gen3/Pro Relays ] (BLE Gateway Script / RPC Forwarder)
+         │
+         ▼ (LAN WebSockets / HTTP Webhooks over Wi-Fi)
+[ HomeNode Server: bthome-module ]
+         │
+         ▼ (gRPC UDS)
+[ HomeNode Supervisor ]
+         │
+         ├─────────────────────────────────────────┐
+         ▼                                         ▼
+[ Web Dashboard & HMI ]                  [ Matter Bridge ]
+(Live Battery, Lux, Temp, Door, Click)   (Exposed as Native Matter Sensors)
 ```
 
-1. **Modular Process**: `homenode-module-bthome` runs as an independent process managed by the supervisor.
-2. **Platform Support**:
-   - macOS / Linux native BLE adapter via standard BLE scanning libraries (e.g. `bluer` on Linux, `btleplug` cross-platform).
-   - Remote BLE Proxies (e.g. ESPHome Bluetooth Proxy over Wi-Fi / UDP).
-3. **Automatic Entity Creation**: Discovered BTHome beacons are automatically inventoried under `Sensors & Detectors` with live battery levels and measurements.
+### Advantages of the Shelly Gateway Approach:
+1. **Whole-Home Coverage**: Shelly relays are already installed in walls and ceilings across multiple rooms and floors, completely eliminating Bluetooth range issues.
+2. **Server Hardware Independence**: HomeNode Server can run on a virtual machine, NAS, or Mac without needing direct Bluetooth hardware access.
+3. **Zero Battery Drain on Host**: Shelly devices do the continuous radio scanning and deliver pre-filtered BTHome packets over local Ethernet/Wi-Fi to HomeNode Server.
