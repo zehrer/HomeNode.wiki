@@ -100,3 +100,52 @@ Instead of requiring dedicated Bluetooth hardware or dongles on the HomeNode hos
 3. **Server-Side Deduplication**: BTHome packets include an incrementing `packet_id` (counter). When 3 or 4 Shellys receive the same broadcast simultaneously, `homenode-module-bthome` deduplicates them in memory and processes the event exactly once (using the strongest RSSI).
 4. **Server Hardware Independence**: HomeNode Server can run on a virtual machine, NAS, or Mac without needing direct Bluetooth hardware access.
 5. **Zero Battery Drain on Host**: Shelly devices do the continuous radio scanning and deliver pre-filtered BTHome packets over local Ethernet/Wi-Fi to HomeNode Server.
+
+---
+
+## 6. Shelly BLE Gateway Script Setup
+
+The script runs directly on any Shelly Gen2, Gen3, or Pro device (Plus 1PM, Pro 3EM, Plus 2PM, etc.).
+
+### Step-by-Step Installation:
+1. Open the Shelly device web interface in your browser (e.g. `http://192.168.178.xx`).
+2. Go to **Settings** -> **Bluetooth**: Ensure **Bluetooth** and **Bluetooth Gateway** are enabled.
+3. In the sidebar, select **Scripts** -> **Add Script**.
+4. Set the script name to `HomeNode BLE Gateway`.
+5. Paste the following script:
+
+```javascript
+let CONFIG = {
+  // Replace with the IP address of your HomeNode Server (port 8124)
+  homenode_url: "http://192.168.178.100:8124/bthome",
+  min_rssi: -90,
+  debug: false,
+};
+
+let BTHOME_SVC_ID_STR = "fcd2";
+let SHELLY_DEVICE_ID = (Shelly.getDeviceInfo && Shelly.getDeviceInfo().id) ? Shelly.getDeviceInfo().id : "shelly-gateway";
+
+function onScanResult(ev, res) {
+  if (ev !== BLE.Scanner.SCAN_RESULT) return;
+  if (!res.service_data || typeof res.service_data[BTHOME_SVC_ID_STR] === "undefined") return;
+  if (typeof res.rssi === "number" && res.rssi < CONFIG.min_rssi) return;
+
+  Shelly.call("HTTP.Request", {
+    method: "POST",
+    url: CONFIG.homenode_url,
+    timeout: 3,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      gateway: SHELLY_DEVICE_ID,
+      mac: res.addr,
+      rssi: res.rssi,
+      data: res.service_data[BTHOME_SVC_ID_STR]
+    })
+  }, function () {});
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: false }, onScanResult);
+```
+
+6. Click **Save**, click **Start**, and toggle **Run on startup** to `ON`.
+7. Repeat for any Shelly relays throughout the house to achieve seamless mesh coverage.
