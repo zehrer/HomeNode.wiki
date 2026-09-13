@@ -26,6 +26,7 @@ See the [Architecture](Architecture) page for the full system diagram and how al
 | Page | Description |
 |------|-------------|
 | [Use Cases](Use-Cases) | Full list of planned features and automation scenarios |
+| [Backlog](Backlog) | Ecosystem & Server feature backlog and roadmap items |
 | [Protocols](Protocols) | Protocol reference: IP, Bluetooth, Thread, Matter, MQTT, LoRa… |
 | [InfinityCube](InfinityCube) | InfinityCube sub-project |
 

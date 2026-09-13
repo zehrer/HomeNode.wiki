@@ -60,6 +60,7 @@ Here a list of different protocols which are use in the SmartHome domain (for su
   - Automation IO Service
 - BLE LE (Commissioning)
 - Matter over Bluetooth
+- **BTHome** (Open BLE broadcast standard V1/V2 with optional AES-CCM encryption, used by Shelly BLU, DIY ESP32 sensors)
 
 ### Bluetooth Mesh
 - BLE Advertising Packets
