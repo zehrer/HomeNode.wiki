@@ -96,5 +96,7 @@ Instead of requiring dedicated Bluetooth hardware or dongles on the HomeNode hos
 
 ### Advantages of the Shelly Gateway Approach:
 1. **Whole-Home Coverage**: Shelly relays are already installed in walls and ceilings across multiple rooms and floors, completely eliminating Bluetooth range issues.
-2. **Server Hardware Independence**: HomeNode Server can run on a virtual machine, NAS, or Mac without needing direct Bluetooth hardware access.
-3. **Zero Battery Drain on Host**: Shelly devices do the continuous radio scanning and deliver pre-filtered BTHome packets over local Ethernet/Wi-Fi to HomeNode Server.
+2. **Multi-Gateway Mesh & Roaming**: Multiple Shellys can listen simultaneously. If a sensor is carried through the house (e.g. BLU Button) or sits between rooms, whichever Shelly hears the signal forwards it.
+3. **Server-Side Deduplication**: BTHome packets include an incrementing `packet_id` (counter). When 3 or 4 Shellys receive the same broadcast simultaneously, `homenode-module-bthome` deduplicates them in memory and processes the event exactly once (using the strongest RSSI).
+4. **Server Hardware Independence**: HomeNode Server can run on a virtual machine, NAS, or Mac without needing direct Bluetooth hardware access.
+5. **Zero Battery Drain on Host**: Shelly devices do the continuous radio scanning and deliver pre-filtered BTHome packets over local Ethernet/Wi-Fi to HomeNode Server.
